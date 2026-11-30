@@ -28,7 +28,8 @@ public sealed class OrganizeEndToEndTests : IDisposable
         System.IO.Directory.CreateDirectory(_root);
 
         var probe = new FileSystemProbe();
-        var scanner = new FileSystemMediaScanner(new MetadataExtractorCaptureDateReader(new SystemClock()), probe);
+        var scanner = new FileSystemMediaScanner(
+            new MetadataExtractorCaptureDateReader(new SystemClock(), new FileSystemContentSource()), probe);
         _organizer = new PhotoOrganizerService(
             scanner, new OrganizePlanner(new TargetPathCalculator()), _mover, _undoStore, probe, new SystemClock());
     }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aplikacja świadomie NIE deklaruje żadnych uprawnień do pamięci masowej.
+  Dostęp do plików uzyskujemy wyłącznie przez Storage Access Framework: użytkownik sam wskazuje
+  folder (ACTION_OPEN_DOCUMENT_TREE), a zgoda jest utrwalana. Dzięki temu nie potrzebujemy
+  READ_MEDIA_* ani MANAGE_EXTERNAL_STORAGE, które w Google Play wymagają osobnego uzasadnienia.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:label="PhotoOrganizer"
+               android:icon="@drawable/appicon"
+               android:allowBackup="true"
+               android:supportsRtl="true" />
+</manifest>

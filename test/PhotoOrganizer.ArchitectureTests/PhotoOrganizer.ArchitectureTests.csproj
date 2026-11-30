@@ -23,7 +23,6 @@
     <ProjectReference Include="..\..\PhotoOrganizer.Domain\PhotoOrganizer.Domain.csproj" />
     <ProjectReference Include="..\..\PhotoOrganizer.Application\PhotoOrganizer.Application.csproj" />
     <ProjectReference Include="..\..\PhotoOrganizer.Infrastructure\PhotoOrganizer.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\PhotoOrganizer.Platform.Abstractions\PhotoOrganizer.Platform.Abstractions.csproj" />
   </ItemGroup>
 
 </Project>

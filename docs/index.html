@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PhotoOrganizer — organize your photos & videos by date, safely</title>
-<meta name="description" content="Free, open-source app that sorts your photos and videos into tidy date folders. Preview, apply, undo. 100% offline. Windows, macOS, Linux.">
+<meta name="description" content="Free, open-source app that sorts your photos and videos into tidy date folders. Preview, apply, undo. 100% offline. Windows, macOS, Linux — Android coming soon.">
 <meta property="og:title" content="PhotoOrganizer">
-<meta property="og:description" content="Organize your photos & videos by the date they were taken — safely. 100% offline. Windows, macOS, Linux.">
+<meta property="og:description" content="Organize your photos & videos by the date they were taken — safely. 100% offline. Windows, macOS, Linux — Android coming soon.">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
@@ -79,9 +79,17 @@
   #download{background:color-mix(in srgb,var(--accent) 6%, transparent)}
   .dl-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:22px}
   .dl{display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; font-weight:700; box-shadow:var(--shadow)}
-  .dl:hover{text-decoration:none; transform:translateY(-1px)}
+  a.dl:hover{text-decoration:none; transform:translateY(-1px)}
   .dl .os{font-size:1.6rem}
   .dl small{display:block; color:var(--muted); font-weight:500; font-size:.82rem}
+  /* Kafelek zapowiedzi — nie jest odnośnikiem, więc wygaszamy go i blokujemy kursor wskazujący. */
+  .dl.soon{color:var(--muted); border-style:dashed; box-shadow:none; cursor:default}
+  .dl.soon .os{filter:grayscale(1); opacity:.75}
+  .dl .badge{
+    margin-left:auto; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--accent); background:color-mix(in srgb,var(--accent) 14%, transparent);
+    border-radius:999px; padding:3px 9px; white-space:nowrap;
+  }
   .note{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; color:var(--muted); font-size:.92rem}
   .note b{color:var(--text)}
 
@@ -104,6 +112,7 @@
       <span>🆓 Free &amp; open source</span>
       <span>🔒 100% offline</span>
       <span>🪟 🍎 🐧 Windows · macOS · Linux</span>
+      <span>🤖 Android — coming soon</span>
       <span>🌍 6 languages</span>
     </div>
   </header>
@@ -116,7 +125,7 @@
         <div class="card"><div class="ico">🛡️</div><h3>Safe by design</h3><p>Always <b>preview</b> the full plan first — nothing moves until you say so. And you can <b>undo</b> the last run at any time.</p></div>
         <div class="card"><div class="ico">🔒</div><h3>Completely private</h3><p>Runs 100% locally. No cloud, no upload, no account. Your files never leave your computer.</p></div>
         <div class="card"><div class="ico">🎯</div><h3>Smart date detection</h3><p>Reads the real capture date from EXIF, video metadata, file dates — even dates hidden in file names.</p></div>
-        <div class="card"><div class="ico">🖥️</div><h3>Works everywhere</h3><p>One app for Windows, macOS and Linux. Self-contained — no installer, no .NET to set up.</p></div>
+        <div class="card"><div class="ico">🖥️</div><h3>Works everywhere</h3><p>One app for Windows, macOS and Linux. Self-contained — no installer, no .NET to set up. An Android version is on the way.</p></div>
         <div class="card"><div class="ico">🌍</div><h3>Speaks your language</h3><p>Polski, English, Deutsch, Русский, Español, Français — switch instantly in the app.</p></div>
         <div class="card"><div class="ico">☁️</div><h3>Cloud-aware</h3><p>Skips OneDrive/cloud "online-only" placeholders and duplicates, so it never forces downloads or makes a mess.</p></div>
       </div>
@@ -154,6 +163,7 @@
         <a class="dl" href="https://github.com/kloss11/photo-organizer/releases/latest/download/PhotoOrganizer-macos-arm64.zip"><span class="os">🍎</span><span>macOS<small>Apple Silicon (.zip)</small></span></a>
         <a class="dl" href="https://github.com/kloss11/photo-organizer/releases/latest/download/PhotoOrganizer-macos-x64.zip"><span class="os">🍎</span><span>macOS<small>Intel (.zip)</small></span></a>
         <a class="dl" href="https://github.com/kloss11/photo-organizer/releases/latest/download/PhotoOrganizer-linux-x64.zip"><span class="os">🐧</span><span>Linux<small>64-bit (.zip)</small></span></a>
+        <div class="dl soon" aria-disabled="true"><span class="os">🤖</span><span>Android<small>on Google Play</small></span><span class="badge">Soon</span></div>
       </div>
       <div class="note">
         <b>First run:</b> the app isn't code-signed yet.
@@ -171,6 +181,7 @@
       <a href="https://github.com/kloss11/photo-organizer/releases">Releases</a> ·
       <a href="https://github.com/kloss11/photo-organizer/issues/new?template=bug_report.yml">🐞 Report a bug</a> ·
       <a href="https://github.com/kloss11/photo-organizer/blob/main/LICENSE">MIT License</a> ·
+      <a href="privacy.html">Privacy policy</a> ·
       <a href="https://buymeacoffee.com/kloss">☕ Buy me a coffee</a>
     </p>
     <p>Free &amp; open source · © 2026 Marcin Nadolny</p>

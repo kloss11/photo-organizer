@@ -1,0 +1,13 @@
+<Solution>
+  <!--
+    Osobna solucja dla Androida: projekty `net10.0-android` wymagają workloadu `android`
+    (JDK 17 + Android SDK). Główna solucja `PhotoOrganizer.slnx` zostaje dzięki temu
+    budowalna i testowalna bez instalowania czegokolwiek dodatkowego.
+  -->
+  <Project Path="PhotoOrganizer.Android/PhotoOrganizer.Android.csproj" />
+  <Project Path="PhotoOrganizer.Platform.Android/PhotoOrganizer.Platform.Android.csproj" />
+  <Project Path="PhotoOrganizer.Presentation/PhotoOrganizer.Presentation.csproj" />
+  <Project Path="PhotoOrganizer.Application/PhotoOrganizer.Application.csproj" />
+  <Project Path="PhotoOrganizer.Infrastructure/PhotoOrganizer.Infrastructure.csproj" />
+  <Project Path="PhotoOrganizer.Domain/PhotoOrganizer.Domain.csproj" />
+</Solution>

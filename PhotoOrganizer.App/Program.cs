@@ -1,7 +1,13 @@
-﻿using Avalonia;
+using Avalonia;
 using System;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using PhotoOrganizer.Application;
+using PhotoOrganizer.Infrastructure;
 using PhotoOrganizer.Infrastructure.Diagnostics;
+using PhotoOrganizer.Presentation;
+using PresentationApp = PhotoOrganizer.Presentation.App;
 
 namespace PhotoOrganizer.App;
 
@@ -22,12 +28,28 @@ class Program
             e.SetObserved();
         };
 
+        // Głowa desktopowa dostarcza kontener z adapterami systemu plików.
+        PresentationApp.ServicesFactory = BuildServiceProvider;
+
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
+
+    private static IServiceProvider BuildServiceProvider()
+    {
+        IConfiguration configuration = new ConfigurationBuilder().Build();
+
+        var services = new ServiceCollection();
+        services.AddSingleton(configuration);
+        services.AddApplication();
+        services.AddInfrastructure(configuration);
+        services.AddPresentation();
+
+        return services.BuildServiceProvider();
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+        => AppBuilder.Configure<PresentationApp>()
             .UsePlatformDetect()
 #if DEBUG
             .WithDeveloperTools()

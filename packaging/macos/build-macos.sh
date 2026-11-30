@@ -36,7 +36,4 @@ Następne kroki (wymagają konta Apple Developer):
      xcrun notarytool submit "$ROOT/bin/PhotoOrganizer.zip" \\
        --apple-id <APPLE_ID> --team-id <TEAMID> --password <APP_SPECIFIC_PW> --wait
      xcrun stapler staple "$BUNDLE"
-
-Uwaga: przy pierwszym uruchomieniu użytkownik nadaje DWA uprawnienia —
-Accessibility (dla gestu) i Automation→Finder (dla odczytu folderu).
 EOF

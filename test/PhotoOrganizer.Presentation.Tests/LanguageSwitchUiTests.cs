@@ -2,6 +2,7 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using PhotoOrganizer.Application.Abstractions;
 using PhotoOrganizer.Domain.Model;
 using PhotoOrganizer.Domain.ValueObjects;
@@ -28,7 +29,9 @@ public sealed class LanguageSwitchUiTests
             window.Show();
             Dispatcher.UIThread.RunJobs();
 
-            var apply = window.FindControl<Button>("ApplyButton");
+            // Zawartość okna to MainView (własny namescope) — przycisku szukamy w nim, nie w oknie.
+            var view = window.GetVisualDescendants().OfType<MainView>().Single();
+            var apply = view.FindControl<Button>("ApplyButton");
             Assert.NotNull(apply);
             Assert.Equal("Zastosuj", apply!.Content as string); // domyślnie polski
 

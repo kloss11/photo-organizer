@@ -65,10 +65,9 @@ All releases: **[github.com/kloss11/photo-organizer/releases](https://github.com
 ## How to use
 
 1. **Launch the app.** Pick your interface **language** in the top-right corner.
-2. **Choose a working folder** in one of three ways:
+2. **Choose a working folder** in one of two ways:
    - the **"Choose folder…"** button,
-   - **drag & drop** a folder onto the window,
-   - a **gesture** (Windows): **hold `Esc` and left-click** inside a File Explorer window to grab the folder currently open there. *(macOS: same, after granting permissions; Linux: no gesture.)*
+   - **drag & drop** a folder onto the window.
 3. **Set your options:**
 
    | Option | Values | Default | Effect |

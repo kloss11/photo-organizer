@@ -14,7 +14,8 @@ namespace PhotoOrganizer.Infrastructure.IntegrationTests;
 public sealed class CaptureDateReaderFallbackTests : IDisposable
 {
     private readonly string _root;
-    private readonly MetadataExtractorCaptureDateReader _reader = new(new SystemClock());
+    private readonly MetadataExtractorCaptureDateReader _reader =
+        new(new SystemClock(), new PhotoOrganizer.Infrastructure.FileSystem.FileSystemContentSource());
 
     public CaptureDateReaderFallbackTests()
     {

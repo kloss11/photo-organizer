@@ -24,8 +24,5 @@
     <true/>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
-    <!-- Wymagane, aby aplikacja mogła prosić o zgodę Automation na sterowanie Finderem (odczyt folderu). -->
-    <key>NSAppleEventsUsageDescription</key>
-    <string>PhotoOrganizer odczytuje ścieżkę bieżącego folderu z Findera, aby wskazać obszar roboczy do porządkowania zdjęć i wideo.</string>
 </dict>
 </plist>

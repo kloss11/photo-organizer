@@ -28,13 +28,13 @@ public static class Translations
         ["Section_WorkingArea"] = ["Folder roboczy", "Working folder", "Arbeitsordner", "Рабочая папка", "Carpeta de trabajo", "Dossier de travail"],
         ["Btn_PickFolder"] = ["Wybierz folder…", "Choose folder…", "Ordner wählen…", "Выбрать папку…", "Elegir carpeta…", "Choisir un dossier…"],
         ["WorkingArea_None"] = ["(nie wybrano)", "(none selected)", "(nicht ausgewählt)", "(не выбрано)", "(sin seleccionar)", "(non sélectionné)"],
-        ["Hint_Gesture"] = [
-            "Windows: przytrzymaj Esc i kliknij lewym w oknie Eksploratora, aby wskazać folder.",
-            "Windows: hold Esc and left-click in a File Explorer window to pick a folder.",
-            "Windows: Esc gedrückt halten und mit links in ein Explorer-Fenster klicken, um einen Ordner zu wählen.",
-            "Windows: удерживайте Esc и щёлкните левой кнопкой в окне Проводника, чтобы выбрать папку.",
-            "Windows: mantén Esc y haz clic izquierdo en una ventana del Explorador para elegir una carpeta.",
-            "Windows : maintenez Échap et cliquez gauche dans une fenêtre de l'Explorateur pour choisir un dossier."],
+        ["Hint_PickFolder"] = [
+            "Wybierz folder przyciskiem powyżej albo przeciągnij go tutaj.",
+            "Choose a folder with the button above, or drag one here.",
+            "Wähle einen Ordner mit der Schaltfläche oben oder ziehe ihn hierher.",
+            "Выберите папку кнопкой выше или перетащите её сюда.",
+            "Elige una carpeta con el botón de arriba o arrástrala aquí.",
+            "Choisissez un dossier avec le bouton ci-dessus, ou glissez-le ici."],
 
         ["Section_Settings"] = ["Ustawienia", "Settings", "Einstellungen", "Настройки", "Ajustes", "Paramètres"],
         ["Label_Granularity"] = ["Granularność", "Granularity", "Granularität", "Детализация", "Granularidad", "Granularité"],
@@ -67,7 +67,6 @@ public static class Translations
         ["Err_PreviewFmt"] = ["Błąd podglądu: {0}", "Preview error: {0}", "Vorschaufehler: {0}", "Ошибка предпросмотра: {0}", "Error de vista previa: {0}", "Erreur d'aperçu : {0}"],
         ["Err_ApplyFmt"] = ["Błąd wykonania: {0}", "Apply error: {0}", "Fehler beim Anwenden: {0}", "Ошибка выполнения: {0}", "Error al aplicar: {0}", "Erreur d'application : {0}"],
         ["Err_UndoFmt"] = ["Błąd cofania: {0}", "Undo error: {0}", "Fehler beim Rückgängigmachen: {0}", "Ошибка отмены: {0}", "Error al deshacer: {0}", "Erreur d'annulation : {0}"],
-        ["Err_GestureFmt"] = ["Nie udało się odczytać folderu z gestu: {0}", "Could not read folder from gesture: {0}", "Ordner konnte nicht aus der Geste gelesen werden: {0}", "Не удалось получить папку из жеста: {0}", "No se pudo leer la carpeta del gesto: {0}", "Impossible de lire le dossier depuis le geste : {0}"],
 
         ["Sum_ToMove"] = ["Do przeniesienia", "To move", "Zu verschieben", "К перемещению", "Para mover", "À déplacer"],
         ["Sum_Overwrite"] = ["Nadpisań", "Overwrites", "Überschreiben", "Перезаписей", "Sobrescrituras", "Écrasements"],
@@ -126,7 +125,8 @@ public static class Translations
             "Бесплатно и с открытым кодом · Лицензия MIT",
             "Gratis y de código abierto · Licencia MIT",
             "Gratuit et open source · Licence MIT"],
-        ["Btn_Support"] = ["Wesprzyj ☕", "Support ☕", "Unterstützen ☕", "Поддержать ☕", "Apoyar ☕", "Soutenir ☕"]
+        ["Btn_Support"] = ["Wesprzyj ☕", "Support ☕", "Unterstützen ☕", "Поддержать ☕", "Apoyar ☕", "Soutenir ☕"],
+        ["Btn_Close"] = ["Zamknij", "Close", "Schließen", "Закрыть", "Cerrar", "Fermer"]
     };
 
     /// <summary>Wszystkie klucze tłumaczeń (do walidacji kompletności).</summary>

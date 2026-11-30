@@ -48,10 +48,9 @@ Wszystkie wydania: **[github.com/kloss11/photo-organizer/releases](https://githu
 ## Instrukcja obsługi
 
 1. **Uruchom aplikację.** W prawym górnym rogu możesz zmienić **język** interfejsu.
-2. **Wskaż folder roboczy** na jeden z trzech sposobów:
+2. **Wskaż folder roboczy** na jeden z dwóch sposobów:
    - przycisk **„Wybierz folder…”**,
-   - **przeciągnij** folder z menedżera plików do okna aplikacji,
-   - **gest** (tylko Windows): **przytrzymaj `Esc` i kliknij lewym** w oknie Eksploratora — aplikacja odczyta ścieżkę aktualnie otwartego folderu. *(macOS: analogicznie, po nadaniu uprawnień; Linux: brak gestu.)*
+   - **przeciągnij** folder z menedżera plików do okna aplikacji.
 3. **Ustaw opcje:**
 
    | Opcja | Wartości | Domyślnie | Efekt |

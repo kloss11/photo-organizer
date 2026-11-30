@@ -91,7 +91,6 @@ PhotoOrganizer - macOS
 1. Rozpakuj ZIP i przeciagnij PhotoOrganizer.app do /Applications
    (jesli w paczce jest samo binarium: chmod +x PhotoOrganizer.App).
 2. Pierwsze uruchomienie: klik prawym -> "Otworz", aby ominac Gatekeeper.
-3. Nadaj uprawnienia: Dostepnosc (gest) oraz Automatyzacja -> Finder.
 
 Dziekuje za wsparcie projektu!
 Kod zrodlowy (MIT): <URL repozytorium>
@@ -110,7 +109,6 @@ PhotoOrganizer - Linux
 2. Nadaj bit wykonywalny:  chmod +x PhotoOrganizer*.AppImage (lub PhotoOrganizer.App)
 3. Uruchom:  ./PhotoOrganizer-x86_64.AppImage
 
-Uwaga: globalny gest "Esc + klik" nie dziala na Linux (uzyj wyboru folderu / drag&drop).
 Dziekuje za wsparcie projektu!
 Kod zrodlowy (MIT): <URL repozytorium>
 '@

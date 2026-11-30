@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy policy — PhotoOrganizer</title>
+<meta name="description" content="PhotoOrganizer privacy policy: the app runs entirely on your device, collects nothing and sends nothing.">
+<meta property="og:title" content="PhotoOrganizer — Privacy policy">
+<meta property="og:description" content="PhotoOrganizer runs entirely on your device. No accounts, no analytics, no uploads.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --bg:#f8fafc; --surface:#ffffff; --text:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --accent:#4f46e5;
+    --shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1120; --surface:#111a2e; --text:#e2e8f0; --muted:#94a3b8;
+      --border:#1e293b; --accent:#818cf8;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:760px; margin:0 auto; padding:56px 20px 72px}
+  h1{font-size:clamp(1.8rem,5vw,2.4rem); letter-spacing:-.02em; margin:0 0 .2em}
+  h2{font-size:1.15rem; margin:2em 0 .4em}
+  .updated{color:var(--muted); margin:0 0 2em}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px 24px; box-shadow:var(--shadow)}
+  ul{padding-left:1.2em}
+  li{margin:.3em 0}
+  footer{border-top:1px solid var(--border); padding:28px 20px 40px; text-align:center; color:var(--muted); font-size:.92rem}
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="updated">PhotoOrganizer · last updated 12 August 2026</p>
+
+    <div class="card">
+      <p><b>PhotoOrganizer does not collect, transmit or store any personal data.</b> The app runs entirely
+      on your device. There are no accounts, no analytics, no advertising and no network calls to any
+      server operated by the developer.</p>
+    </div>
+
+    <h2>What the app accesses</h2>
+    <ul>
+      <li><b>The folder you choose.</b> The app reads photos and videos only inside the folder you explicitly
+      select, in order to read their capture date and move them into date folders. On Android this is done
+      through the system folder picker (Storage Access Framework); the app requests no broad storage permissions.</li>
+      <li><b>File metadata.</b> Capture dates are read from EXIF, video metadata and file timestamps. This
+      information is used only to build the plan shown on screen and never leaves your device.</li>
+      <li><b>Settings and undo history.</b> Your options and the log needed to undo the last operation are
+      stored locally in the app's own storage.</li>
+      <li><b>Crash logs.</b> If the app crashes, a technical log is written to a local folder on your device.
+      Nothing is sent anywhere. You decide whether to attach it to a bug report.</li>
+    </ul>
+
+    <h2>What the app never does</h2>
+    <ul>
+      <li>Upload your photos, videos or file names anywhere.</li>
+      <li>Track you, profile you, or show advertising.</li>
+      <li>Share any data with third parties.</li>
+    </ul>
+
+    <h2>Links to other services</h2>
+    <p>The app contains links you may choose to open — the project page on GitHub, the bug report form and
+    a “buy me a coffee” page. Opening them takes you to those services, which have their own privacy policies.</p>
+
+    <h2>Children</h2>
+    <p>The app is not directed at children and collects no data from anyone, regardless of age.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy ever changes, the updated version will be published on this page with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: open an issue on
+    <a href="https://github.com/kloss11/photo-organizer/issues">GitHub</a>.</p>
+  </div>
+
+  <footer>
+    <p><a href="./">← Back to PhotoOrganizer</a></p>
+    <p>Free &amp; open source · © 2026 Marcin Nadolny</p>
+  </footer>
+
+</body>
+</html>

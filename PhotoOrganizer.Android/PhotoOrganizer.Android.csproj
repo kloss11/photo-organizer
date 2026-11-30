@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <!-- API 24: DocumentsContract.MoveDocument, na którym opiera się przenoszenie plików. -->
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+
+    <ApplicationId>io.github.kloss11.photoorganizer</ApplicationId>
+    <!-- versionCode: nadpisywany w CI (musi rosnąć monotonicznie dla Google Play). -->
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+  </PropertyGroup>
+
+  <!--
+    Debug zostaje przy APK — tylko taki pakiet da się wdrożyć na emulator/telefon i debugować (F5).
+    Google Play przyjmuje wyłącznie AAB, więc bundle budujemy w konfiguracji Release
+    (CI i tak podaje -p:AndroidPackageFormat jawnie, bo wypuszcza oba pakiety).
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidPackageFormat>aab</AndroidPackageFormat>
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.5" />
+    <PackageReference Include="Avalonia.Android" Version="12.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.9" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PhotoOrganizer.Presentation\PhotoOrganizer.Presentation.csproj" />
+    <ProjectReference Include="..\PhotoOrganizer.Application\PhotoOrganizer.Application.csproj" />
+    <ProjectReference Include="..\PhotoOrganizer.Infrastructure\PhotoOrganizer.Infrastructure.csproj" />
+    <ProjectReference Include="..\PhotoOrganizer.Domain\PhotoOrganizer.Domain.csproj" />
+    <ProjectReference Include="..\PhotoOrganizer.Platform.Android\PhotoOrganizer.Platform.Android.csproj" />
+  </ItemGroup>
+
+</Project>

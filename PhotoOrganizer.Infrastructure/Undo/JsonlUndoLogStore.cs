@@ -11,6 +11,8 @@ namespace PhotoOrganizer.Infrastructure.Undo;
 /// Log cofania zapisywany jako JSONL w <c>&lt;folder roboczy&gt;/.photoorganizer/undo/{RunId}.jsonl</c> —
 /// obok danych, więc log „podróżuje" razem z nimi i przeżywa crash. Każda linia to jedno zdarzenie
 /// (nagłówek / utworzony folder / przeniesienie / commit).
+/// Lokalizację katalogu logów można podmienić — Android trzyma je w prywatnym katalogu aplikacji,
+/// bo obszarem roboczym jest tam drzewo SAF, a nie ścieżka w systemie plików.
 /// </summary>
 public sealed class JsonlUndoLogStore : IUndoLogStore
 {
@@ -20,9 +22,21 @@ public sealed class JsonlUndoLogStore : IUndoLogStore
         WriteIndented = false
     };
 
+    private readonly Func<string, string> _undoDirectory;
+
+    public JsonlUndoLogStore() : this(DefaultUndoDirectory)
+    {
+    }
+
+    /// <param name="undoDirectoryResolver">Obszar roboczy → katalog na logi cofania (lokalna ścieżka).</param>
+    public JsonlUndoLogStore(Func<string, string> undoDirectoryResolver)
+    {
+        _undoDirectory = undoDirectoryResolver;
+    }
+
     public async Task<IUndoSession> BeginAsync(FilePath workingArea, Guid runId, CancellationToken ct = default)
     {
-        var undoDir = GetUndoDirectory(workingArea.Value);
+        var undoDir = _undoDirectory(workingArea.Value);
         System.IO.Directory.CreateDirectory(undoDir);
         var logPath = Path.Combine(undoDir, $"{runId}.jsonl");
 
@@ -33,7 +47,7 @@ public sealed class JsonlUndoLogStore : IUndoLogStore
 
     public async Task<UndoLog?> LoadLatestAsync(FilePath workingArea, CancellationToken ct = default)
     {
-        var undoDir = GetUndoDirectory(workingArea.Value);
+        var undoDir = _undoDirectory(workingArea.Value);
         if (!System.IO.Directory.Exists(undoDir))
             return null;
 
@@ -47,7 +61,7 @@ public sealed class JsonlUndoLogStore : IUndoLogStore
 
     public async Task<IReadOnlyList<UndoLog>> LoadAllAsync(FilePath workingArea, CancellationToken ct = default)
     {
-        var undoDir = GetUndoDirectory(workingArea.Value);
+        var undoDir = _undoDirectory(workingArea.Value);
         if (!System.IO.Directory.Exists(undoDir))
             return [];
 
@@ -115,8 +129,8 @@ public sealed class JsonlUndoLogStore : IUndoLogStore
         return new UndoLog(runId, createdUtc, area, entries, folders);
     }
 
-    private static string GetUndoDirectory(string workingArea) =>
-        Path.Combine(workingArea, FileSystemMediaScanner.MetadataDirectoryName, "undo");
+    private static string DefaultUndoDirectory(string workingArea) =>
+        Path.Combine(workingArea, MediaScannerBase.MetadataDirectoryName, "undo");
 
     internal sealed record UndoLine(
         string Type,
